@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <title>Datenschutzerklärung &amp; Impressum – Ausfuhrschein Rechner</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --fg: #1a1a1a;
+            --muted: #555;
+            --accent: #0b5fff;
+            --border: #e5e7eb;
+            --card: #fafafa;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f1115;
+                --fg: #e9ecf1;
+                --muted: #a8aebc;
+                --accent: #7aa2ff;
+                --border: #242833;
+                --card: #161a22;
+            }
+        }
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--fg);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 32px 20px 64px;
+        }
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+        header h1 {
+            margin: 0 0 4px 0;
+            font-size: 1.6rem;
+        }
+        header p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+        nav {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 20px 0 28px;
+            font-size: 0.95rem;
+        }
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-right: 14px;
+        }
+        nav a:hover { text-decoration: underline; }
+        h2 {
+            font-size: 1.25rem;
+            margin-top: 36px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+        h3 {
+            font-size: 1.05rem;
+            margin-top: 24px;
+        }
+        p, li { color: var(--fg); }
+        a { color: var(--accent); }
+        ul { padding-left: 22px; }
+        .muted { color: var(--muted); font-size: 0.9rem; }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 14px 0;
+        }
+        footer {
+            margin-top: 48px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+        code { background: var(--card); padding: 1px 6px; border-radius: 4px; font-size: 0.95em; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <h1>Datenschutzerklärung &amp; Impressum</h1>
+        <p>App: <strong>Ausfuhrschein Rechner</strong> (Android)</p>
+    </header>
+
+    <nav>
+        <a href="#datenschutz">Datenschutzerklärung</a>
+        <a href="#impressum">Impressum</a>
+        <a href="#kontakt">Kontakt</a>
+    </nav>
+
+    <!-- =================== DATENSCHUTZERKLÄRUNG =================== -->
+    <section id="datenschutz">
+        <h2>Datenschutzerklärung</h2>
+
+        <p>
+            Diese Datenschutzerklärung informiert dich darüber, wie die Android-App
+            <strong>„Ausfuhrschein Rechner"</strong> (nachfolgend „die App") mit deinen Daten umgeht.
+            Der Schutz deiner persönlichen Daten ist mir wichtig. Die App wurde bewusst so entwickelt,
+            dass sie so wenig Daten wie möglich verarbeitet.
+        </p>
+
+        <h3>1. Verantwortlicher</h3>
+        <div class="card">
+            <p style="margin:0;">
+                Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO):<br>
+                <strong>Feeras Almasoudi</strong><br>
+                E-Mail: <a href="mailto:linkeeras@gmail.com">linkeeras@gmail.com</a>
+            </p>
+        </div>
+
+        <h3>2. Überblick: Welche Daten verarbeitet die App?</h3>
+        <p>Kurz zusammengefasst:</p>
+        <ul>
+            <li><strong>Keine personenbezogenen Daten</strong> werden erhoben, gespeichert oder an mich übertragen.</li>
+            <li><strong>Keine Benutzerkonten</strong>, keine Registrierung, kein Login.</li>
+            <li><strong>Keine Tracker</strong>, keine Analyse-Tools (kein Google Analytics, Firebase Analytics, Facebook SDK o. ä.).</li>
+            <li><strong>Keine Werbung</strong> und kein Werbe-SDK.</li>
+            <li>Lokal wird lediglich ein <strong>Wechselkurs zwischengespeichert</strong> (siehe Abschnitt 3).</li>
+            <li>Für die Aktualisierung des Wechselkurses wird eine <strong>öffentliche Wechselkurs-API</strong> angefragt (siehe Abschnitt 4).</li>
+        </ul>
+
+        <h3>3. Lokale Speicherung auf deinem Gerät (SharedPreferences)</h3>
+        <p>
+            Die App legt auf deinem Gerät einen kleinen, lokalen Zwischenspeicher
+            (Android <code>SharedPreferences</code>) an. Dort wird ausschließlich folgendes gespeichert:
+        </p>
+        <ul>
+            <li>der zuletzt abgerufene <strong>Wechselkurs</strong> (reiner Zahlenwert),</li>
+            <li>der <strong>Zeitpunkt</strong> des letzten Abrufs, um unnötige Netzwerkanfragen zu vermeiden,</li>
+            <li>ggf. <strong>Einstellungen der App</strong> (z. B. zuletzt gewählte Währung).</li>
+        </ul>
+        <p>
+            Diese Daten bleiben ausschließlich auf deinem Gerät. Sie werden nicht an mich oder Dritte übertragen.
+            Du kannst sie jederzeit löschen, indem du den App-Cache/Speicher löschst oder die App deinstallierst.
+        </p>
+
+        <h3>4. Aufruf einer Wechselkurs-API</h3>
+        <p>
+            Damit die App aktuelle Wechselkurse anzeigen kann, ruft sie bei Bedarf eine öffentliche
+            Wechselkurs-API über eine verschlüsselte HTTPS-Verbindung auf. Dabei werden <strong>keine
+            personenbezogenen Inhalte</strong> von der App übermittelt — die Anfrage enthält lediglich
+            die abgefragten Währungen.
+        </p>
+        <p>
+            Wie bei jeder Internetverbindung wird vom Anbieter der API aus technischen Gründen deine
+            <strong>IP-Adresse</strong> verarbeitet (und ggf. kurzzeitig in Server-Logs gespeichert).
+            Die IP-Adresse gilt datenschutzrechtlich als personenbezogenes Datum.
+            Ich selbst habe auf diese Server-Logs keinen Zugriff, speichere keine IP-Adressen und werte sie nicht aus.
+        </p>
+        <p>
+            <strong>Rechtsgrundlage:</strong> Die technische Verarbeitung der IP-Adresse beim API-Aufruf
+            erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse).
+            Das berechtigte Interesse besteht darin, dir die Kernfunktion der App — das Berechnen eines
+            Ausfuhrscheins mit einem tagesaktuellen Wechselkurs — bereitzustellen.
+        </p>
+        <p class="muted">
+            Hinweis: Wenn dein Gerät offline ist, verwendet die App den zuletzt gespeicherten Wechselkurs
+            und ruft die API nicht auf.
+        </p>
+
+        <h3>5. Keine Berechtigungen für personenbezogene Daten</h3>
+        <p>
+            Die App fordert keine Android-Berechtigungen an, die einen Zugriff auf personenbezogene
+            Bereiche deines Geräts ermöglichen würden (keine Kontakte, keine Kamera, keine Standortdaten,
+            kein Mikrofon, keine SMS, keine Fotos). Benötigt wird lediglich eine <strong>Internetverbindung</strong>
+            zum Abruf des Wechselkurses.
+        </p>
+
+        <h3>6. Weitergabe an Dritte</h3>
+        <p>
+            Ich gebe <strong>keine Daten</strong> aus der App an Dritte weiter, weil ich schlicht keine
+            Nutzerdaten erhebe. Die einzige Drittverbindung ist der Aufruf der oben genannten
+            Wechselkurs-API.
+        </p>
+
+        <h3>7. Google Play</h3>
+        <p>
+            Du lädst die App über den Google Play Store herunter. Für den Download und die
+            Bereitstellung der App ist Google LLC verantwortlich. Dabei erhobene Daten
+            (z. B. Installations-Statistiken, Abstürze, Play-Konto) unterliegen der
+            Datenschutzerklärung von Google:
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.
+            Ich selbst sehe dort nur aggregierte, anonyme Statistiken.
+        </p>
+
+        <h3>8. Kinder</h3>
+        <p>
+            Die App richtet sich nicht gezielt an Kinder unter 16 Jahren und erhebt bewusst keinerlei
+            personenbezogene Daten.
+        </p>
+
+        <h3>9. Deine Rechte nach der DSGVO</h3>
+        <p>Dir stehen grundsätzlich folgende Rechte zu:</p>
+        <ul>
+            <li>Auskunft (Art. 15 DSGVO)</li>
+            <li>Berichtigung (Art. 16 DSGVO)</li>
+            <li>Löschung (Art. 17 DSGVO)</li>
+            <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+            <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
+            <li>Widerspruch (Art. 21 DSGVO)</li>
+            <li>Beschwerde bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO)</li>
+        </ul>
+        <p>
+            Da ich als Betreiber der App selbst keine personenbezogenen Daten von dir speichere,
+            kann ich in der Regel keine Daten herausgeben oder löschen — es gibt schlicht keine.
+            Lokal auf deinem Gerät gespeicherte Einstellungen kannst du jederzeit selbst löschen,
+            indem du den Speicher der App in den Android-Einstellungen leerst oder die App deinstallierst.
+        </p>
+
+        <h3>10. Änderungen dieser Datenschutzerklärung</h3>
+        <p>
+            Diese Datenschutzerklärung kann angepasst werden, wenn sich Funktionen der App oder
+            rechtliche Rahmenbedingungen ändern. Die jeweils aktuelle Version ist immer unter dieser
+            URL abrufbar.
+        </p>
+
+        <p class="muted">Stand: 19. April 2026</p>
+    </section>
+
+    <!-- =================== IMPRESSUM =================== -->
+    <section id="impressum">
+        <h2>Impressum</h2>
+        <p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG):</p>
+
+        <div class="card">
+            <p style="margin:0;">
+                <strong>Feeras Almasoudi</strong><br>
+                <span class="muted">Konstanzerstr. 38</span><br>
+                <span class="muted">8280, Kreuzlingen, CH</span>
+            </p>
+        </div>
+
+        <h3 id="kontakt">Kontakt</h3>
+        <p>
+            E-Mail: <a href="mailto:linkeeras@gmail.com">linkeeras@gmail.com</a>
+        </p>
+
+        <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+        <p>
+            Feeras Almasoudi<br>
+            (Anschrift wie oben)
+        </p>
+
+        <h3>Haftung für Inhalte</h3>
+        <p>
+            Als Diensteanbieter bin ich gemäß § 7 Abs. 1 DDG für eigene Inhalte in dieser App und auf
+            dieser Seite nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG bin ich als
+            Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde
+            Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige
+            Tätigkeit hinweisen.
+        </p>
+        <p>
+            Die in der App angezeigten Wechselkurse und Berechnungen dienen ausschließlich der
+            unverbindlichen Information. Eine Haftung für die Richtigkeit, Aktualität oder
+            Vollständigkeit der Daten — insbesondere der von externen APIs bezogenen Wechselkurse —
+            kann nicht übernommen werden. Rechtsverbindliche Werte sind ausschließlich die Angaben auf
+            dem amtlich abgestempelten Ausfuhrschein.
+        </p>
+
+        <h3>Haftung für Links</h3>
+        <p>
+            Diese Seite enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen
+            Einfluss habe. Deshalb kann ich für diese fremden Inhalte auch keine Gewähr übernehmen.
+            Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der
+            Seiten verantwortlich.
+        </p>
+
+        <h3>Urheberrecht</h3>
+        <p>
+            Die durch den Seitenbetreiber erstellten Inhalte und Werke unterliegen dem deutschen
+            Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung
+            außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des
+            jeweiligen Autors bzw. Erstellers.
+        </p>
+    </section>
+
+    <footer>
+        &copy; 2026 Ausfuhrschein Rechner · Kontakt:
+        <a href="mailto:linkeeras@gmail.com">linkeeras@gmail.com</a>
+    </footer>
+
+</div>
+</body>
+</html>
